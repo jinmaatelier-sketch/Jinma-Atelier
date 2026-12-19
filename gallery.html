@@ -42,7 +42,7 @@
     </header>
 
     <!-- 作品展示主內容 -->
-    <main class="py-20 px-6 max-w-6xl mx-auto space-y-16">
+    <main class="py-20 px-6 max-w-6xl mx-auto space-y-12">
         <div class="text-center max-w-2xl mx-auto">
             <span class="text-xs uppercase tracking-[0.3em] text-[#D4AF37] block mb-2">Portfolio & Moments</span>
             <h1 class="font-playfair text-4xl tracking-wide text-[#232323] mb-4">作品與課程花絮</h1>
@@ -50,8 +50,21 @@
             <p class="text-sm md:text-base text-[#666] mt-4 font-light leading-relaxed">紀錄工作室的原創金工設計，以及每位學員在敲打與鑲嵌間留下的專注溫度。</p>
         </div>
 
+        <!-- 分類切換按鈕 -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" data-tab="studio" class="gallery-tab px-6 py-2.5 text-xs tracking-[0.2em] border border-[#232323] bg-[#232323] text-[#FBF9F5] transition-all cursor-pointer">
+                工作室精選作品
+            </button>
+            <button type="button" data-tab="jewelry-moments" class="gallery-tab px-6 py-2.5 text-xs tracking-[0.2em] border border-[#EAE5D9] bg-white text-[#232323] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all cursor-pointer">
+                珠寶課程花絮
+            </button>
+            <button type="button" data-tab="ring-moments" class="gallery-tab px-6 py-2.5 text-xs tracking-[0.2em] border border-[#EAE5D9] bg-white text-[#232323] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all cursor-pointer">
+                對戒課程花絮
+            </button>
+        </div>
+
         <!-- 1. 工作室作品 -->
-        <section class="bg-white border border-[#EAE5D9] p-8 md:p-12 shadow-sm space-y-8">
+        <section id="studio" data-panel="studio" class="scroll-mt-28 bg-white border border-[#EAE5D9] p-8 md:p-12 shadow-sm space-y-8">
             <div class="text-center">
                 <span class="text-[10px] tracking-widest text-[#D4AF37] uppercase block mb-1">Studio Collection</span>
                 <h2 class="font-playfair text-2xl md:text-3xl mb-3 text-[#232323]">工作室精選作品</h2>
@@ -69,7 +82,7 @@
         </section>
 
         <!-- 2. 珠寶課程花絮 -->
-        <section id="jewelry-moments" class="scroll-mt-28 bg-white border border-[#EAE5D9] p-8 md:p-12 shadow-sm space-y-8">
+        <section id="jewelry-moments" data-panel="jewelry-moments" class="hidden scroll-mt-28 bg-white border border-[#EAE5D9] p-8 md:p-12 shadow-sm space-y-8">
             <div class="text-center">
                 <span class="text-[10px] tracking-widest text-[#D4AF37] uppercase block mb-1">Jewelry Workshop</span>
                 <h2 class="font-playfair text-2xl md:text-3xl mb-3 text-[#232323]">珠寶課程花絮</h2>
@@ -86,7 +99,7 @@
         </section>
 
         <!-- 3. 對戒課程花絮 -->
-        <section id="ring-moments" class="scroll-mt-28 bg-white border border-[#EAE5D9] p-8 md:p-12 shadow-sm space-y-8">
+        <section id="ring-moments" data-panel="ring-moments" class="hidden scroll-mt-28 bg-white border border-[#EAE5D9] p-8 md:p-12 shadow-sm space-y-8">
             <div class="text-center">
                 <span class="text-[10px] tracking-widest text-[#D4AF37] uppercase block mb-1">Couple Ring Workshop</span>
                 <h2 class="font-playfair text-2xl md:text-3xl mb-3 text-[#232323]">對戒課程花絮</h2>
@@ -101,6 +114,7 @@
                 <div class="aspect-square overflow-hidden"><img src="ring6.JPG" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="對戒課程花絮 6"></div>
             </div>
         </section>
+
         <div class="text-center">
             <a href="courses.html" class="inline-block text-sm underline underline-offset-4">查看兩堂課的費用與預約方式</a>
         </div>
@@ -110,5 +124,46 @@
     <footer class="bg-[#232323] text-[#FBF9F5] py-12 text-center text-xs">
         <p>&copy; 2026 Jinma Atelier 小金馬金工. All Rights Reserved.</p>
     </footer>
+
+    <!-- 分類切換腳本 -->
+    <script>
+        (function () {
+            const tabs = document.querySelectorAll('.gallery-tab');
+            const panels = document.querySelectorAll('[data-panel]');
+            const activeClasses = ['border-[#232323]', 'bg-[#232323]', 'text-[#FBF9F5]'];
+            const inactiveClasses = ['border-[#EAE5D9]', 'bg-white', 'text-[#232323]', 'hover:border-[#D4AF37]', 'hover:text-[#D4AF37]'];
+
+            function showCategory(key, shouldScroll = false) {
+                const targetExists = Array.from(panels).some(p => p.dataset.panel === key);
+                const activeKey = targetExists ? key : 'studio';
+
+                panels.forEach(panel => {
+                    panel.classList.toggle('hidden', panel.dataset.panel !== activeKey);
+                });
+
+                tabs.forEach(tab => {
+                    const isActive = tab.dataset.tab === activeKey;
+                    tab.classList.remove(...activeClasses, ...inactiveClasses);
+                    tab.classList.add(...(isActive ? activeClasses : inactiveClasses));
+                });
+
+                if (shouldScroll) {
+                    const target = document.getElementById(activeKey);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const key = tab.dataset.tab;
+                    history.replaceState(null, '', '#' + key);
+                    showCategory(key, false);
+                });
+            });
+
+            const initialHash = window.location.hash.replace('#', '');
+            showCategory(initialHash || 'studio', Boolean(initialHash));
+        })();
+    </script>
 </body>
 </html>
