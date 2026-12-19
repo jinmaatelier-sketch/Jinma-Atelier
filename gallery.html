@@ -50,25 +50,27 @@
             <p class="text-sm md:text-base text-[#666] mt-4 font-light leading-relaxed">紀錄工作室的原創金工設計，以及每位學員在敲打與鑲嵌間留下的專注溫度。</p>
         </div>
 
-        <!-- 分類切換按鈕（放大版） -->
-        <div class="flex flex-wrap items-center justify-center gap-4">
-            <button type="button" data-tab="studio" class="gallery-tab px-8 py-4 md:px-10 md:py-4 text-sm md:text-base font-medium tracking-[0.18em] border border-[#232323] bg-[#232323] text-[#FBF9F5] shadow-sm transition-all cursor-pointer">
+        <!-- 分類切換按鈕 -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" data-tab="studio" class="gallery-tab px-6 py-2.5 text-xs tracking-[0.2em] border border-[#232323] bg-[#232323] text-[#FBF9F5] transition-all cursor-pointer">
                 工作室精選作品
             </button>
-            <button type="button" data-tab="jewelry-moments" class="gallery-tab px-8 py-4 md:px-10 md:py-4 text-sm md:text-base font-medium tracking-[0.18em] border border-[#EAE5D9] bg-white text-[#232323] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all cursor-pointer">
+            <button type="button" data-tab="jewelry-moments" class="gallery-tab px-6 py-2.5 text-xs tracking-[0.2em] border border-[#EAE5D9] bg-white text-[#232323] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all cursor-pointer">
                 珠寶課程花絮
             </button>
-            <button type="button" data-tab="ring-moments" class="gallery-tab px-8 py-4 md:px-10 md:py-4 text-sm md:text-base font-medium tracking-[0.18em] border border-[#EAE5D9] bg-white text-[#232323] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all cursor-pointer">
+            <button type="button" data-tab="ring-moments" class="gallery-tab px-6 py-2.5 text-xs tracking-[0.2em] border border-[#EAE5D9] bg-white text-[#232323] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all cursor-pointer">
                 對戒課程花絮
             </button>
         </div>
 
         <!-- 1. 工作室作品 -->
         <section id="studio" data-panel="studio" class="scroll-mt-28 bg-white border border-[#EAE5D9] p-8 md:p-12 shadow-sm space-y-8">
-            <div class="text-center space-y-3">
-                <p class="text-sm md:text-base text-[#666] font-light max-w-xl mx-auto">匯集寶石光影、立體造型與細膩雕刻的精選創作。每一件作品背後，都是一段從零到一實現的工藝故事。</p>
-                <a href="custom.html" class="inline-block text-sm underline underline-offset-4 text-[#232323] hover:text-[#D4AF37] transition-colors">了解珠寶訂製流程</a>
+            <div class="text-center">
+                <span class="text-[10px] tracking-widest text-[#D4AF37] uppercase block mb-1">Studio Collection</span>
+                <h2 class="font-playfair text-2xl md:text-3xl mb-3 text-[#232323]">工作室精選作品</h2>
+                <p class="text-sm text-[#666] font-light max-w-xl mx-auto">匯集寶石光影、立體造型與細膩雕刻的精選創作。每一件作品背後，都是一段從零到一實現的工藝故事。</p>
             </div>
+            <a href="custom.html" class="block text-center text-sm underline underline-offset-4">了解珠寶訂製流程</a>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                 <div class="aspect-square overflow-hidden bg-[#FBF9F5] border border-[#EAE5D9]/60">
                     <img src="work1.JPG" class="w-full h-full object-cover object-[50%_75%] hover:scale-105 transition-transform duration-500" alt="工作室精選作品 1">
@@ -82,7 +84,9 @@
         <!-- 2. 珠寶課程花絮 -->
         <section id="jewelry-moments" data-panel="jewelry-moments" class="hidden scroll-mt-28 bg-white border border-[#EAE5D9] p-8 md:p-12 shadow-sm space-y-8">
             <div class="text-center">
-                <p class="text-sm md:text-base text-[#666] font-light max-w-xl mx-auto">從寶石配色的反覆嘗試，到屏息凝神的鑲嵌瞬間。每一張課堂花絮，都記錄著學員將腦海靈感化為指尖光芒的專注時刻。</p>
+                <span class="text-[10px] tracking-widest text-[#D4AF37] uppercase block mb-1">Jewelry Workshop</span>
+                <h2 class="font-playfair text-2xl md:text-3xl mb-3 text-[#232323]">珠寶課程花絮</h2>
+                <p class="text-sm text-[#666] font-light max-w-xl mx-auto">從寶石配色的反覆嘗試，到屏息凝神的鑲嵌瞬間。每一張課堂花絮，都記錄著學員將腦海靈感化為指尖光芒的專注時刻。</p>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                 <div class="aspect-square overflow-hidden"><img src="workshop6.JPG" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="珠寶課程花絮 1"></div>
@@ -97,7 +101,9 @@
         <!-- 3. 對戒課程花絮 -->
         <section id="ring-moments" data-panel="ring-moments" class="hidden scroll-mt-28 bg-white border border-[#EAE5D9] p-8 md:p-12 shadow-sm space-y-8">
             <div class="text-center">
-                <p class="text-sm md:text-base text-[#666] font-light max-w-xl mx-auto">從敲出第一道紋路，到把戒指磨亮、輕輕套上對方的指尖。看似相近的兩枚戒指，細看又各有個性。</p>
+                <span class="text-[10px] tracking-widest text-[#D4AF37] uppercase block mb-1">Couple Ring Workshop</span>
+                <h2 class="font-playfair text-2xl md:text-3xl mb-3 text-[#232323]">對戒課程花絮</h2>
+                <p class="text-sm text-[#666] font-light max-w-xl mx-auto">從敲出第一道紋路，到把戒指磨亮、輕輕套上對方的指尖。看似相近的兩枚戒指，細看又各有個性。</p>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                 <div class="aspect-square overflow-hidden"><img src="ring7.JPG" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" alt="對戒課程花絮 1"></div>
@@ -124,7 +130,7 @@
         (function () {
             const tabs = document.querySelectorAll('.gallery-tab');
             const panels = document.querySelectorAll('[data-panel]');
-            const activeClasses = ['border-[#232323]', 'bg-[#232323]', 'text-[#FBF9F5]', 'shadow-sm'];
+            const activeClasses = ['border-[#232323]', 'bg-[#232323]', 'text-[#FBF9F5]'];
             const inactiveClasses = ['border-[#EAE5D9]', 'bg-white', 'text-[#232323]', 'hover:border-[#D4AF37]', 'hover:text-[#D4AF37]'];
 
             function showCategory(key, shouldScroll = false) {
