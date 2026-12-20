@@ -100,5 +100,24 @@
     <footer class="bg-[#232323] text-[#FBF9F5] py-12 text-center text-xs">
         <p>&copy; 2026 Jinma Atelier 小金馬金工. All Rights Reserved.</p>
     </footer>
+
+<script>
+        (function () {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            if (!btn || !menu) return;
+
+            btn.addEventListener('click', () => {
+                const isOpen = !menu.classList.contains('hidden');
+                menu.classList.toggle('hidden', isOpen);
+                btn.setAttribute('aria-expanded', String(!isOpen));
+                iconOpen?.classList.toggle('hidden', !isOpen);
+                iconClose?.classList.toggle('hidden', isOpen);
+            });
+        })();
+    </script>
+    
 </body>
 </html>
