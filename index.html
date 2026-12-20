@@ -250,6 +250,24 @@
             <a href="https://linktr.ee/jinma.atelier?utm_source=linktree_profile_share&amp;ltsid=8966b1b9-38f3-4f82-8396-08f1f66cfa48" target="_blank" rel="noopener noreferrer" class="block mt-3 text-center py-2.5 border border-[#232323] text-xs tracking-[0.2em] uppercase hover:bg-[#232323] hover:text-[#FBF9F5] transition-all">預約諮詢</a>
         </nav>
     </header>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            if (!btn || !menu) return;
+
+            btn.addEventListener('click', () => {
+                const isOpen = !menu.classList.contains('hidden');
+                menu.classList.toggle('hidden', isOpen);
+                btn.setAttribute('aria-expanded', String(!isOpen));
+                iconOpen?.classList.toggle('hidden', !isOpen);
+                iconClose?.classList.toggle('hidden', isOpen);
+            });
+        })();
+    </script>
     
 </body>
 </html>
