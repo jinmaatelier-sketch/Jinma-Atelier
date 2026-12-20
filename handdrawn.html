@@ -20,7 +20,7 @@
 </head>
 <body class="bg-[#FBF9F5] text-[#232323] antialiased">
 
-    <!-- 導覽列 -->
+   <!-- 導覽列 -->
     <header class="sticky top-0 z-40 bg-[#FBF9F5]/90 backdrop-blur-md border-b border-[#EAE5D9]">
         <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
             <a href="index.html" class="flex items-center gap-3 group">
@@ -30,15 +30,39 @@
                     <span class="text-[10px] tracking-[0.25em] text-[#666666] block">小金馬金工</span>
                 </div>
             </a>
+
+            <!-- 桌機版導覽 -->
             <nav class="hidden md:flex items-center space-x-8 text-xs tracking-widest">
                 <a href="index.html" class="hover:text-[#D4AF37] transition-colors py-2">首頁</a>
                 <a href="courses.html" class="hover:text-[#D4AF37] transition-colors py-2">體驗課程</a>
                 <a href="custom.html" class="hover:text-[#D4AF37] transition-colors py-2">珠寶訂製</a>
-                <a href="handdrawn.html" class="text-[#D4AF37] font-semibold py-2">手繪/手寫系列</a>
+                <a href="handdrawn.html" class="hover:text-[#D4AF37] font-semibold py-2">手繪/手寫系列</a>
                 <a href="gallery.html" class="hover:text-[#D4AF37] transition-colors py-2">作品展示</a>
             </nav>
+
+            <!-- 桌機版預約按鈕 -->
             <a href="https://linktr.ee/jinma.atelier?utm_source=linktree_profile_share&amp;ltsid=8966b1b9-38f3-4f82-8396-08f1f66cfa48" class="hidden lg:inline-block px-6 py-2 border border-[#232323] text-xs tracking-[0.2em] uppercase hover:bg-[#232323] hover:text-[#FBF9F5] transition-all">預約諮詢</a>
+
+            <!-- 手機版選單按鈕 -->
+            <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="開啟選單" class="md:hidden w-10 h-10 flex items-center justify-center border border-[#EAE5D9] text-[#232323] hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors">
+                <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+                </svg>
+                <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
         </div>
+
+        <!-- 手機版下拉選單 -->
+        <nav id="mobile-menu" class="hidden md:hidden bg-[#FBF9F5] border-t border-[#EAE5D9] px-6 py-5 space-y-3 text-sm tracking-widest">
+            <a href="index.html" class="block py-2 border-b border-[#EAE5D9]/60 hover:text-[#D4AF37]">首頁</a>
+            <a href="courses.html" class="block py-2 border-b border-[#EAE5D9]/60 hover:text-[#D4AF37]">體驗課程</a>
+            <a href="custom.html" class="block py-2 border-b border-[#EAE5D9]/60 hover:text-[#D4AF37]">珠寶訂製</a>
+            <a href="handdrawn.html" class="block py-2 border-b border-[#EAE5D9]/60 text-[#D4AF37] font-semibold">手繪/手寫系列</a>
+            <a href="gallery.html" class="block py-2 border-b border-[#EAE5D9]/60 hover:text-[#D4AF37]">作品展示</a>
+            <a href="https://linktr.ee/jinma.atelier?utm_source=linktree_profile_share&amp;ltsid=8966b1b9-38f3-4f82-8396-08f1f66cfa48" target="_blank" rel="noopener noreferrer" class="block mt-3 text-center py-2.5 border border-[#232323] text-xs tracking-[0.2em] uppercase hover:bg-[#232323] hover:text-[#FBF9F5] transition-all">預約諮詢</a>
+        </nav>
     </header>
 
     <!-- 手繪系列主內容 -->
@@ -106,5 +130,24 @@
     <footer class="bg-[#232323] text-[#FBF9F5] py-12 text-center text-xs">
         <p>&copy; 2026 Jinma Atelier 小金馬金工. All Rights Reserved.</p>
     </footer>
+
+<script>
+        (function () {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            if (!btn || !menu) return;
+
+            btn.addEventListener('click', () => {
+                const isOpen = !menu.classList.contains('hidden');
+                menu.classList.toggle('hidden', isOpen);
+                btn.setAttribute('aria-expanded', String(!isOpen));
+                iconOpen?.classList.toggle('hidden', !isOpen);
+                iconClose?.classList.toggle('hidden', isOpen);
+            });
+        })();
+    </script>
+    
 </body>
 </html>
